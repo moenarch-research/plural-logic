@@ -87,6 +87,7 @@ theorem not_surjective [Nontrivial M] (f : M → Plurality M) : ¬ Surjective f 
   not_coding (D := Set.univ) (R := fun a X => f a = X) (fun _ _ => trivial) (fun _ => trivial)
     (fun X _ => hf X) fun _ _ _ _ _ h h' => h.symm.trans h'
 
+/-- Different things form different pluralities with one member. -/
 theorem Plurality.single_injective : Injective (Plurality.single : M → Plurality M) :=
   fun _ _ h => Set.singleton_injective (congrArg Subtype.val h)
 

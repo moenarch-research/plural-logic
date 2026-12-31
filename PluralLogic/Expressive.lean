@@ -126,6 +126,8 @@ section
 
 variable {M : Type x} [Language.order.Structure M] [Interp σ M]
 
+/-- What the sentence `finiteOrder` says: `≤` is a linear order, and any things have a least and a
+greatest one among them. -/
 theorem holds_finiteOrder_iff : Holds M (finiteOrder : Sentence Language.order σ) ↔
     M ⊨ linearOrderSentence ∧
       (∀ X : Plurality M, ∃ a ∈ X.1, ∀ b ∈ X.1,
@@ -305,6 +307,8 @@ abbrev IsCritic {M : Type x} [critics.Structure M] (a : M) : Prop :=
 abbrev Admires {M : Type x} [critics.Structure M] (a b : M) : Prop :=
   Structure.RelMap critics.admires ![a, b]
 
+/-- What the Geach–Kaplan sentence says: there is a nonempty set of critics who admire only other
+members of this set. -/
 theorem holds_geachKaplan_iff {M : Type x} [critics.Structure M] [Interp σ M] :
     Holds M (geachKaplan : Sentence critics σ) ↔ ∃ X : Set M, X.Nonempty ∧ (∀ a ∈ X, IsCritic a) ∧
       ∀ a b, a ∈ X → Admires a b → b ∈ X ∧ a ≠ b := by
@@ -385,6 +389,7 @@ theorem realize_selflessFormula {M : Type x} [critics.Structure M] (v : Unit →
 abbrev chain (N : ℕ) : critics.Structure ℕ :=
   criticsStructure (fun _ => True) fun a b => (a < N ∧ b = a + 1) ∨ (N ≤ a ∧ b = a)
 
+/-- In the chain with the bound `N` the critic `a` satisfies `Selfless n` as long as `a + n < N`. -/
 theorem selfless_chain (N n a : ℕ) (h : a + n < N) : @Selfless ℕ (chain N) n a := by
   let _ := chain N
   have h0 (b : ℕ) (hb : b < N) : IsCritic b ∧ ¬ Admires b b := by
@@ -401,6 +406,7 @@ theorem selfless_chain (N n a : ℕ) (h : a + n < N) : @Selfless ℕ (chain N) n
       exact ih _ (by omega)
     · exact absurd (show N ≤ a from ha) (by omega)
 
+/-- In a chain no critic satisfies all the conditions `Selfless n`. -/
 theorem not_forall_selfless_chain (N a : ℕ) : ¬ ∀ n, @Selfless ℕ (chain N) n a := by
   let _ := chain N
   intro h

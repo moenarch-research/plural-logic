@@ -61,6 +61,7 @@ structure AtomisticMereology : Prop where
   /-- *Atomicity*: everything has an atom as a part. -/
   atomicity : ∀ x : α, ∃ a ≤ x, IsMin a
 
+/-- An atom overlaps exactly the things it is part of. -/
 theorem overlap_iff_of_isMin {a x : α} (ha : IsMin a) : Overlap a x ↔ a ≤ x :=
   ⟨fun ⟨_, hz, hzx⟩ => (ha hz).trans hzx, fun h => ⟨a, le_rfl, h⟩⟩
 
@@ -68,6 +69,7 @@ theorem overlap_iff_of_isMin {a x : α} (ha : IsMin a) : Overlap a x ↔ a ≤ x
 
 namespace Plurality
 
+/-- Two pluralities overlap iff they have a common member. -/
 theorem overlap_iff {X Y : Plurality M} : Overlap X Y ↔ ∃ a, a ∈ X.1 ∧ a ∈ Y.1 := by
   constructor
   · rintro ⟨Z, hX, hY⟩
@@ -76,6 +78,7 @@ theorem overlap_iff {X Y : Plurality M} : Overlap X Y ↔ ∃ a, a ∈ X.1 ∧ a
   · rintro ⟨a, hX, hY⟩
     exact ⟨single a, Set.singleton_subset_iff.mpr hX, Set.singleton_subset_iff.mpr hY⟩
 
+/-- A thing, as a plurality with one member, is among `X` iff it is one of `X`. -/
 theorem single_le {a : M} {X : Plurality M} : single a ≤ X ↔ a ∈ X.1 := Set.singleton_subset_iff
 
 /-- The atoms are the pluralities with one member. -/
@@ -122,6 +125,7 @@ namespace AtomisticMereology
 def atoms (h : AtomisticMereology α) (x : α) : Plurality {a : α // IsMin a} :=
   ⟨{a | a.1 ≤ x}, let ⟨a, ha, h'⟩ := h.atomicity x; ⟨⟨a, h'⟩, ha⟩⟩
 
+/-- `x` is part of `y` iff all atoms of `x` are atoms of `y`. -/
 theorem atoms_le_iff (h : AtomisticMereology α) {x y : α} : h.atoms x ≤ h.atoms y ↔ x ≤ y := by
   refine ⟨fun hxy => ?_, fun hxy a ha => le_trans (show a.1 ≤ x from ha) hxy⟩
   by_contra hn
@@ -129,6 +133,7 @@ theorem atoms_le_iff (h : AtomisticMereology α) {x y : α} : h.atoms x ≤ h.at
   obtain ⟨a, ha, ha'⟩ := h.atomicity z
   exact hzy ⟨a, ha, hxy (a := ⟨a, ha'⟩) (ha.trans hz)⟩
 
+/-- Any atoms are the atoms of something. -/
 theorem atoms_surjective (h : AtomisticMereology α) : Function.Surjective h.atoms := by
   intro X
   obtain ⟨u, hu⟩ := h.fusion (Subtype.val '' X.1) (X.2.image _)

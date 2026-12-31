@@ -261,6 +261,7 @@ theorem realize_toFirstOrder (h : Represents (L := L) (σ := σ) D ι π) (φ : 
       obtain ⟨X, rfl⟩ := h.exists_plurality b hb
       exact (key X).mpr (h' X.1 X.2)
 
+/-- **The translation of a sentence preserves truth.** -/
 theorem realize_toFirstOrderSentence (h : Represents (L := L) (σ := σ) D ι π) (φ : Sentence L σ) :
     N ⊨ toFirstOrderSentence φ ↔ φ.Realize D Fin.elim0 Fin.elim0 := by
   have := h.realize_toFirstOrder φ (k := 0) (e := Fin.elim0) (g := Fin.elim0) (xs := default)
@@ -294,6 +295,7 @@ noncomputable abbrev henkinStructure (D : Set (Plurality M))
         Interp.pred C (fun i => (xs (i.castAdd _)).elim id fun _ => Classical.arbitrary M)
           fun i => (xs (i.natAdd j)).elim (fun _ => .all M) Subtype.val
 
+/-- The structure of things and pluralities describes the model it was made from. -/
 theorem represents_henkinStructure (D : Set (Plurality M))
     (hD : ∀ c : σ.Const, Interp.const c ∈ D) :
     @Represents L σ M _ _ (M ⊕ D) (henkinStructure D hD) D Sum.inl Sum.inr := by

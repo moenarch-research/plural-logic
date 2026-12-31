@@ -58,6 +58,7 @@ variable {M N : Type*} {P Q : Plurality M → Prop} {X Y : Plurality M}
 /-- `C` is a *cover* of `X`: together, the pluralities in `C` are `X`. They may overlap. -/
 def IsCover (C : Set (Plurality M)) (X : Plurality M) : Prop := ⋃ Y ∈ C, Y.1 = X.1
 
+/-- `C` covers `X` iff its members are among `X` and each one of `X` is in a member. -/
 theorem isCover_iff {C : Set (Plurality M)} :
     IsCover C X ↔ (∀ Y ∈ C, Y ≤ X) ∧ ∀ a ∈ X.1, ∃ Y ∈ C, a ∈ Y.1 := by
   rw [IsCover, Set.Subset.antisymm_iff, Set.iUnion₂_subset_iff]
@@ -68,6 +69,7 @@ theorem isCover_iff {C : Set (Plurality M)} :
 theorem IsCover.nonempty {C : Set (Plurality M)} (h : IsCover C X) : C.Nonempty :=
   let ⟨a, ha⟩ := X.2; let ⟨Y, hY, _⟩ := (isCover_iff.mp h).2 a ha; ⟨Y, hY⟩
 
+/-- Some things are a cover of themselves. -/
 theorem isCover_self (X : Plurality M) : IsCover {X} X := by simp [IsCover]
 
 /-- The one-membered pluralities among `X` cover `X`. -/
@@ -75,6 +77,7 @@ theorem isCover_single (X : Plurality M) : IsCover (Plurality.single '' X.1) X :
   rw [IsCover, Set.biUnion_image]
   exact Set.biUnion_of_singleton X.1
 
+/-- Two pluralities cover what they form together. -/
 theorem isCover_pair (X Y : Plurality M) : IsCover {X, Y} (X.union Y) := by
   simp [IsCover, Plurality.union]
 
@@ -171,6 +174,7 @@ theorem le_covered (P : Plurality M → Prop) : P ≤ covered P :=
 theorem each_le_covered (P : Plurality M → Prop) : each P ≤ covered P :=
   fun X hX => ⟨_, isCover_single X, Set.forall_mem_image.mpr hX⟩
 
+/-- The cover reading preserves implications between predicates. -/
 theorem covered_mono (h : P ≤ Q) : covered P ≤ covered Q :=
   fun _ ⟨C, hC, hP⟩ => ⟨C, hC, fun Y hY => h Y (hP Y hY)⟩
 
@@ -223,9 +227,11 @@ def Cumulative₂ (R : Plurality M → Plurality N → Prop) : Prop :=
   ∀ (C : Set (Plurality M × Plurality N)) (X : Plurality M) (Y : Plurality N),
     IsCover (Prod.fst '' C) X → IsCover (Prod.snd '' C) Y → (∀ c ∈ C, R c.1 c.2) → R X Y
 
+/-- The relation itself implies its cover reading. -/
 theorem le_covered₂ (R : Plurality M → Plurality N → Prop) : R ≤ covered₂ R := fun X Y h =>
   ⟨{(X, Y)}, by simpa using isCover_self X, by simpa using isCover_self Y, by simpa using h⟩
 
+/-- The cover reading is closed under putting pairs together. -/
 theorem cumulative₂_covered₂ (R : Plurality M → Plurality N → Prop) :
     Cumulative₂ (covered₂ R) := by
   intro C X Y hX hY hC
