@@ -1,0 +1,26 @@
+name = "PluralLogic"
+version = "0.1.0"
+description = "Plural logic: some things, collective predicates, and more than first-order logic says"
+keywords = ["logic", "plural logic", "second-order logic", "model theory", "mereology"]
+homepage = "https://moenarch-research.github.io/plural-logic/"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+defaultTargets = ["PluralLogic"]
+testDriver = "PluralLogicTest"
+lintDriver = "batteries/runLinter"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "PluralLogic"
+
+[[lean_lib]]
+name = "PluralLogicTest"
+globs = ["PluralLogicTest.+"]
