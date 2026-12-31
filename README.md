@@ -88,7 +88,7 @@ lake lint
 lake check --paranoid # slow, needs bubblewrap
 ```
 
-The checks by enumeration over small domains use `decide` and `decide +kernel`, so Lean’s kernel evaluates them.
+Most checks by enumeration over small domains use `decide` and `decide +kernel`, so Lean’s kernel evaluates them. The larger ones use `#guard`, so they are evaluated and not checked by the kernel.
 
 ## Related work
 

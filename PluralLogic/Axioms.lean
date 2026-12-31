@@ -77,6 +77,7 @@ def close : ∀ {m n : ℕ}, Formula L σ m n → Sentence L σ
 
 variable {M : Type x} [L.Structure M] [Interp σ M] {D : Set (Plurality M)}
 
+/-- `closeS φ` is true iff `φ` is true for all values of the singular variables. -/
 theorem realize_closeS {φ : Formula L σ m n} {V : Fin n → Plurality M} :
     (closeS φ).Realize D Fin.elim0 V ↔ ∀ v, φ.Realize D v V := by
   induction m with
@@ -121,6 +122,8 @@ structure IsHenkin (D : Set (Plurality M)) : Prop where
     (V : Fin n → Plurality M), (∀ i, V i ∈ D) → ∀ h : {a | φ.Realize D (push v a) V}.Nonempty,
       (⟨_, h⟩ : Plurality M) ∈ D
 
+/-- An instance of comprehension is true iff the plurality of the things that are `φ` is in `D`, if
+there are such things. -/
 theorem realize_comprehension {φ : Formula L σ (m + 1) n} {v : Fin m → M}
     {V : Fin n → Plurality M} : (comprehension φ).Realize D v V ↔
       ∀ h : {a | φ.Realize D (push v a) V}.Nonempty, (⟨_, h⟩ : Plurality M) ∈ D := by
